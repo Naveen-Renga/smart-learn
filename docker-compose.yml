@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smartlearn-backend
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-smartlearn-dev-secret-change-in-production}
+      SMARTLEARN_DATA_DIR: /app/data
+      SMARTLEARN_ADMIN_EMAIL: ${SMARTLEARN_ADMIN_EMAIL:-admin@smartlearn.local}
+      SMARTLEARN_ADMIN_PASSWORD: ${SMARTLEARN_ADMIN_PASSWORD:-Admin@SmartLearn123!}
+      SMARTLEARN_ADMIN_NAME: ${SMARTLEARN_ADMIN_NAME:-SmartLearn Admin}
+      PASSING_SCORE: ${PASSING_SCORE:-70}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
+    ports:
+      - "5000:5000"
+    volumes:
+      - smartlearn_json_data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: smartlearn-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  smartlearn_json_data:
+    driver: local

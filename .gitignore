@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Environment & Secrets
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Local runtime JSON backups & generated user data (keep repo clean)
+backend/data/
+*.log
+.DS_Store
+Thumbs.db
