@@ -126,4 +126,5 @@ docker compose up --build
 - Local JSON files use thread locks + atomic `os.replace()` writes, suitable for a single-process prototype rather than multi-node production traffic.
 - Some non-core career skills share a structured domain-template 5-question quiz while core Data Analyst/Python/SQL skills have hand-curated quizzes; admins can add/edit questions via the Assessment Management console.
 - Study time tracks real elapsed minutes between opening and completing a lesson inside the app (no background browser surveillance).
-sucessfull
+
+sucessfullj
