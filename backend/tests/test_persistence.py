@@ -36,3 +36,5 @@ def test_data_persists_across_backend_restart(tmp_data_dir):
     prog = c2.get("/api/learner/progress", headers=h2).get_json()["data"]
     assert prog["lessons_completed"] == 1
     assert prog["recorded_minutes"] == 20
+
+#sucess
