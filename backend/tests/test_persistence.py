@@ -37,4 +37,4 @@ def test_data_persists_across_backend_restart(tmp_data_dir):
     assert prog["lessons_completed"] == 1
     assert prog["recorded_minutes"] == 20
 
-#sucess
+#sucessfully
