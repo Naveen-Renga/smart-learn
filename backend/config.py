@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-
+""" The base directory for the application. """
 
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "smartlearn-dev-secret-change-in-production")
